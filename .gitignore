@@ -1,0 +1,24 @@
+# SDD / agent artifacts
+.atl/
+.engram/
+
+# .NET
+bin/
+obj/
+*.user
+
+# SQLite databases
+*.db
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+coverage/
+
+# Misc
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.local
