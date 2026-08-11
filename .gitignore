@@ -12,6 +12,9 @@ obj/
 *.db-shm
 *.db-wal
 
+# ExternalMock dev store (runtime artifact)
+ExternalMock/customers.json
+
 # Node / Next.js
 node_modules/
 .next/
