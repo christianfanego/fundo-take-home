@@ -9,6 +9,8 @@ obj/
 
 # SQLite databases
 *.db
+*.db-shm
+*.db-wal
 
 # Node / Next.js
 node_modules/
