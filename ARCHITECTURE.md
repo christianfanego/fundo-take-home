@@ -68,7 +68,7 @@ public sealed class DenyIfNewYorkRule : ILoanRule
 {
     public string RuleName => "DenyIfNewYork";
     public RuleResult Evaluate(LoanApplicationRequest r) =>
-        r.State == "NY" ? RuleResult.Deny("State not supported") : RuleResult.Approve();
+        r.State == "NY" ? RuleResult.Denied("State not supported") : RuleResult.Approved();
 }
 ```
 
