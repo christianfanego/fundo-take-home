@@ -20,4 +20,13 @@ public sealed class LoanApplication
         CustomerId = customerId;
         RequestedAmount = requestedAmount;
     }
+
+    /// <summary>
+    /// Updates the requested amount for a returning customer's resubmission
+    /// (REQ-API-03) — one application row per customer.
+    /// </summary>
+    public void Update(decimal requestedAmount)
+    {
+        RequestedAmount = requestedAmount;
+    }
 }

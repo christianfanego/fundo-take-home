@@ -25,4 +25,13 @@ public sealed class Customer
         Ssn = ssn;
         State = state;
     }
+
+    /// <summary>
+    /// Updates mutable profile fields for a returning customer (REQ-API-03).
+    /// </summary>
+    public void Update(string fullName, string state)
+    {
+        FullName = fullName;
+        State = state;
+    }
 }
