@@ -15,6 +15,15 @@ builder.Services.AddScoped<IOutboxWriter, OutboxWriter>();
 builder.Services.AddScoped<ILoanApplicationStore, LoanApplicationStore>();
 builder.Services.AddScoped<BlacklistSeeder>();
 
+// Outbox dispatch (design D3, REQ-OBX-02/03): the poller reads unprocessed
+// rows and delivers them to the external mock over HTTP; ProcessedAt is set
+// only on 2xx. Tests disable the hosted loop via "OutboxPoller:Enabled".
+var mockBaseUrl = builder.Configuration["ExternalMock:BaseUrl"] ?? "http://localhost:5198";
+builder.Services.AddHttpClient<IDispatchOutbox, ExternalServiceClient>(client =>
+    client.BaseAddress = new Uri(mockBaseUrl));
+builder.Services.Configure<OutboxPollerOptions>(builder.Configuration.GetSection("OutboxPoller"));
+builder.Services.AddHostedService<OutboxPollerService>();
+
 // Rule registry: adding a rule is a new class + one registration (REQ-ENG-01).
 builder.Services.AddScoped<ILoanRule, DenyIfNewYorkRule>();
 builder.Services.AddScoped<ILoanRule, DenyIfBlacklistedSsnRule>();

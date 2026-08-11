@@ -1,7 +1,14 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- Same SDK 10.0.302 fix as Fundo.Infrastructure (see its csproj comment):
+       EF Core's transitive Microsoft.Extensions.* assets frame-prune the
+       DI/Hosting/Logging assemblies for plain-Sdk projects, so the tests'
+       RecordingDispatch wiring (AddSingleton/RemoveAll/IHostedService) needs
+       the ASP.NET Core shared framework. OutputType stays Library. -->
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
