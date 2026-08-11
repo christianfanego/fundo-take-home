@@ -8,7 +8,7 @@ public class RuleEngineTests
     private static LoanApplicationRequest NewRequest(string state = "CA", string ssn = "111-22-3333", decimal amount = 10000m)
     {
         var ok = LoanApplicationRequest.TryCreate(
-            "Ada Lovelace", ssn, amount, state,
+            "Ada Lovelace", ssn, amount, state, "1 Lovelace Lane", "Analytical Engines",
             out var request, out _);
         Assert.True(ok);
         return request!;

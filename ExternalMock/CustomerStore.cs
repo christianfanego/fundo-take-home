@@ -5,7 +5,7 @@ namespace ExternalMock;
 /// <summary>Inbound event payload (REQ-MOCK-03): { eventId, eventType, customer{...}, application{...} }.</summary>
 public sealed record MockEventPayload(Guid EventId, string EventType, MockCustomer Customer, MockApplication Application);
 
-public sealed record MockCustomer(Guid Id, string FullName, string Ssn, string State);
+public sealed record MockCustomer(Guid Id, string FullName, string Ssn, string State, string Address, string CompanyName);
 
 public sealed record MockApplication(Guid Id, decimal Amount);
 
@@ -15,6 +15,8 @@ public sealed record StoredCustomer(
     string FullName,
     string Ssn,
     string State,
+    string Address,
+    string CompanyName,
     Guid ApplicationId,
     decimal Amount,
     Guid LastEventId,
@@ -47,6 +49,8 @@ public sealed class CustomerStore
                 payload.Customer.FullName,
                 payload.Customer.Ssn,
                 payload.Customer.State,
+                payload.Customer.Address,
+                payload.Customer.CompanyName,
                 payload.Application.Id,
                 payload.Application.Amount,
                 payload.EventId,

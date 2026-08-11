@@ -21,8 +21,8 @@ public class ReturningCustomerTests
 {
     private sealed record SubmitResponse(Guid ApplicationId, decimal Amount, string Status);
 
-    private readonly SubmitLoanApplicationRequest _first = new("Ada Lovelace", "111-22-3333", 10000m, "CA");
-    private readonly SubmitLoanApplicationRequest _second = new("Ada Lovelace", "111-22-3333", 20000m, "CA");
+    private readonly SubmitLoanApplicationRequest _first = new("Ada Lovelace", "111-22-3333", 10000m, "CA", "1 Lovelace Lane", "Analytical Engines");
+    private readonly SubmitLoanApplicationRequest _second = new("Ada Lovelace", "111-22-3333", 20000m, "CA", "2 Analytical Plaza", "Analytical Engines Ltd");
 
     private static OutboxPollerService ResolvePoller(FundoFactory factory)
         => factory.Services.GetServices<IHostedService>().OfType<OutboxPollerService>().Single();
@@ -52,6 +52,11 @@ public class ReturningCustomerTests
             Assert.Equal(1, await db.Customers.CountAsync());
             Assert.Equal(1, await db.Applications.CountAsync());
             Assert.Equal(20000m, (await db.Applications.SingleAsync()).RequestedAmount);
+            // The second submission's profile fields (address, company name)
+            // flow through Customer.Update into the stored row.
+            var customer = await db.Customers.SingleAsync();
+            Assert.Equal("2 Analytical Plaza", customer.Address);
+            Assert.Equal("Analytical Engines Ltd", customer.CompanyName);
             Assert.Equal(
                 new[] { "created", "updated" },
                 await db.OutboxMessages.Select(o => o.EventType).OrderBy(e => e).ToListAsync());

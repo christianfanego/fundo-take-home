@@ -1,6 +1,8 @@
 using System.Net;
 using System.Net.Http.Json;
+using System.Text.Json;
 using Fundo.Api;
+using Fundo.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 using Xunit;
 
@@ -23,8 +25,10 @@ public class EndpointTests
         string fullName = "Ada Lovelace",
         string ssn = "111-22-3333",
         decimal amount = 10000m,
-        string state = "CA")
-        => new(fullName, ssn, amount, state);
+        string state = "CA",
+        string address = "1 Lovelace Lane",
+        string companyName = "Analytical Engines")
+        => new(fullName, ssn, amount, state, address, companyName);
 
     [Fact]
     public async Task Submit_ValidNewCustomer_Returns201AndPersistsThreeRows()
@@ -44,9 +48,21 @@ public class EndpointTests
         await using var db = factory.OpenDb();
         Assert.Equal(1, await db.Customers.CountAsync());
         Assert.Equal(1, await db.Applications.CountAsync());
+        var customer = await db.Customers.SingleAsync();
+        Assert.Equal("1 Lovelace Lane", customer.Address);
+        Assert.Equal("Analytical Engines", customer.CompanyName);
         var outbox = await db.OutboxMessages.SingleAsync();
         Assert.Equal("created", outbox.EventType);
         Assert.Null(outbox.ProcessedAt);
+
+        // The new profile fields must also reach the outbox event payload
+        // (REQ-MOCK-03 contract extended): the mock stores them verbatim.
+        var payload = JsonSerializer.Deserialize<OutboxEventPayload>(
+            outbox.Payload,
+            new JsonSerializerOptions(JsonSerializerDefaults.Web));
+        Assert.NotNull(payload);
+        Assert.Equal("1 Lovelace Lane", payload!.Customer.Address);
+        Assert.Equal("Analytical Engines", payload.Customer.CompanyName);
     }
 
     [Fact]

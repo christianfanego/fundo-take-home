@@ -11,9 +11,9 @@ type FieldErrors = Partial<Record<"firstName" | "lastName" | "address" | "state"
 
 /**
  * Maps a backend 400 error (keyed by the API field names) onto the form's
- * fields. The API only knows `fullName`, `ssn`, `amount` and `state`; the
- * form splits the name into first/last, so backend name errors surface
- * on the first-name field.
+ * fields. The API only knows `fullName`, `ssn`, `amount`, `state`, `address`
+ * and `companyName`; the form splits the name into first/last, so backend
+ * name errors surface on the first-name field.
  */
 function mapBackendErrors(errors: Record<string, string>): FieldErrors {
   const mapped: FieldErrors = {};
@@ -21,6 +21,8 @@ function mapBackendErrors(errors: Record<string, string>): FieldErrors {
   if (errors.ssn) mapped.ssn = errors.ssn;
   if (errors.amount) mapped.amount = errors.amount;
   if (errors.state) mapped.state = errors.state;
+  if (errors.address) mapped.address = errors.address;
+  if (errors.companyName) mapped.companyName = errors.companyName;
   return mapped;
 }
 
@@ -84,6 +86,8 @@ export default function ApplicationForm() {
         ssn: formatSsn(ssnDigits),
         amount: Number(amount),
         state,
+        address: address.trim(),
+        companyName: companyName.trim(),
       });
 
       switch (result.kind) {

@@ -10,6 +10,12 @@ public sealed record OutboxEventPayload(
     OutboxCustomerPayload Customer,
     OutboxApplicationPayload Application);
 
-public sealed record OutboxCustomerPayload(Guid Id, string FullName, string Ssn, string State);
+public sealed record OutboxCustomerPayload(
+    Guid Id,
+    string FullName,
+    string Ssn,
+    string State,
+    string Address,
+    string CompanyName);
 
 public sealed record OutboxApplicationPayload(Guid Id, decimal Amount);

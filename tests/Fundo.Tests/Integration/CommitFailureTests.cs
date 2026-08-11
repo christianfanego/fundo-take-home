@@ -42,7 +42,7 @@ public class CommitFailureTests
 
         var response = await client.PostAsJsonAsync(
             "/api/loan-applications",
-            new { fullName = "Ada Lovelace", ssn = "111-22-3333", amount = 10000m, state = "CA" });
+            new { fullName = "Ada Lovelace", ssn = "111-22-3333", amount = 10000m, state = "CA", address = "1 Lovelace Lane", companyName = "Analytical Engines" });
 
         Assert.Equal(HttpStatusCode.InternalServerError, response.StatusCode);
 

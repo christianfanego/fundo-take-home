@@ -8,7 +8,7 @@ public class DenyIfNewYorkRuleTests
     private static LoanApplicationRequest NewRequest(string state)
     {
         var ok = LoanApplicationRequest.TryCreate(
-            "Ada Lovelace", "111-22-3333", 10000m, state,
+            "Ada Lovelace", "111-22-3333", 10000m, state, "1 Lovelace Lane", "Analytical Engines",
             out var request, out _);
         Assert.True(ok);
         return request!;

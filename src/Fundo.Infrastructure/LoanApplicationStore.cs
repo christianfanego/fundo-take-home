@@ -36,7 +36,7 @@ public sealed class LoanApplicationStore : ILoanApplicationStore
 
     private SubmitResult SubmitNew(LoanApplicationRequest request)
     {
-        var customer = new Customer(Guid.NewGuid(), request.FullName, request.Ssn, request.State);
+        var customer = new Customer(Guid.NewGuid(), request.FullName, request.Ssn, request.State, request.Address, request.CompanyName);
         var application = new LoanApplication(Guid.NewGuid(), customer.Id, request.Amount);
 
         _db.Customers.Add(customer);
@@ -49,7 +49,7 @@ public sealed class LoanApplicationStore : ILoanApplicationStore
 
     private SubmitResult SubmitUpdate(LoanApplicationRequest request, Customer customer)
     {
-        customer.Update(request.FullName, request.State);
+        customer.Update(request.FullName, request.State, request.Address, request.CompanyName);
         var application = _db.Applications.Single(a => a.CustomerId == customer.Id);
         application.Update(request.Amount);
         EnqueueEvent(EventTypeUpdated, customer, application);
@@ -67,7 +67,13 @@ public sealed class LoanApplicationStore : ILoanApplicationStore
             new OutboxEventPayload(
                 eventId,
                 eventType,
-                new OutboxCustomerPayload(customer.Id, customer.FullName, customer.Ssn, customer.State),
+                new OutboxCustomerPayload(
+                    customer.Id,
+                    customer.FullName,
+                    customer.Ssn,
+                    customer.State,
+                    customer.Address,
+                    customer.CompanyName),
                 new OutboxApplicationPayload(application.Id, application.RequestedAmount)));
     }
 }

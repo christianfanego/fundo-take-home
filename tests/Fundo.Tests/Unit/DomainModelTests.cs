@@ -9,12 +9,27 @@ public class DomainModelTests
     public void Customer_StoresProfileValues()
     {
         var id = Guid.NewGuid();
-        var customer = new Customer(id, "Ada Lovelace", "111-22-3333", "CA");
+        var customer = new Customer(id, "Ada Lovelace", "111-22-3333", "CA", "1 Lovelace Lane", "Analytical Engines");
 
         Assert.Equal(id, customer.Id);
         Assert.Equal("Ada Lovelace", customer.FullName);
         Assert.Equal("111-22-3333", customer.Ssn);
         Assert.Equal("CA", customer.State);
+        Assert.Equal("1 Lovelace Lane", customer.Address);
+        Assert.Equal("Analytical Engines", customer.CompanyName);
+    }
+
+    [Fact]
+    public void Customer_Update_UpdatesAllProfileFields()
+    {
+        var customer = new Customer(Guid.NewGuid(), "Ada Lovelace", "111-22-3333", "CA", "1 Lovelace Lane", "Analytical Engines");
+
+        customer.Update("Grace Hopper", "TX", "2 Analytical Plaza", "Analytical Engines Ltd");
+
+        Assert.Equal("Grace Hopper", customer.FullName);
+        Assert.Equal("TX", customer.State);
+        Assert.Equal("2 Analytical Plaza", customer.Address);
+        Assert.Equal("Analytical Engines Ltd", customer.CompanyName);
     }
 
     [Fact]

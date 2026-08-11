@@ -37,7 +37,7 @@ public class ExternalServiceClientTests
         var payload = new OutboxEventPayload(
             Guid.NewGuid(),
             eventType,
-            new OutboxCustomerPayload(customerId ?? Guid.NewGuid(), "Ada Lovelace", "111-22-3333", "CA"),
+            new OutboxCustomerPayload(customerId ?? Guid.NewGuid(), "Ada Lovelace", "111-22-3333", "CA", "1 Lovelace Lane", "Analytical Engines"),
             new OutboxApplicationPayload(Guid.NewGuid(), 10000m));
         var json = JsonSerializer.Serialize(payload, new JsonSerializerOptions(JsonSerializerDefaults.Web));
         return new OutboxMessage(Guid.NewGuid(), payload.EventId, eventType, json);
@@ -68,6 +68,8 @@ public class ExternalServiceClientTests
         Assert.Equal("created", body!.EventType);
         Assert.Equal(customerId, body.Customer.Id);
         Assert.Equal("111-22-3333", body.Customer.Ssn);
+        Assert.Equal("1 Lovelace Lane", body.Customer.Address);
+        Assert.Equal("Analytical Engines", body.Customer.CompanyName);
         Assert.Equal(10000m, body.Application.Amount);
     }
 

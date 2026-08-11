@@ -20,7 +20,7 @@ customer service.
   service, and persistence (SQLite via EF Core) behind inward-only dependencies.
 - **`ExternalMock/`** — dev-only mock of the external customer service (port
   **5198**) that consumes the background events.
-- **`tests/Fundo.Tests`** — 49 xUnit tests (unit + WebApplicationFactory
+- **`tests/Fundo.Tests`** — 54 xUnit tests (unit + WebApplicationFactory
   integration).
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for how the pieces fit together.
@@ -95,7 +95,7 @@ While typing the SSN only the **last four digits** are visible
 
 ## Run the tests
 
-**Backend (49 tests):**
+**Backend (54 tests):**
 
 ```bash
 dotnet test Fundo.sln

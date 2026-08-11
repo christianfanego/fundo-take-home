@@ -15,13 +15,17 @@ public sealed class LoanApplicationRequest
     public string Ssn { get; }
     public decimal Amount { get; }
     public string State { get; }
+    public string Address { get; }
+    public string CompanyName { get; }
 
-    private LoanApplicationRequest(string fullName, string ssn, decimal amount, string state)
+    private LoanApplicationRequest(string fullName, string ssn, decimal amount, string state, string address, string companyName)
     {
         FullName = fullName;
         Ssn = ssn;
         Amount = amount;
         State = state;
+        Address = address;
+        CompanyName = companyName;
     }
 
     /// <summary>
@@ -31,6 +35,8 @@ public sealed class LoanApplicationRequest
     /// <param name="ssn">SSN in XXX-XX-XXXX format (required).</param>
     /// <param name="amount">Requested amount, strictly positive (required).</param>
     /// <param name="state">Two-letter state code (required).</param>
+    /// <param name="address">Applicant address (required).</param>
+    /// <param name="companyName">Applicant company name (required).</param>
     /// <param name="request">The normalized request on success, otherwise null.</param>
     /// <param name="errors">Field-level validation errors keyed by field name.</param>
     public static bool TryCreate(
@@ -38,6 +44,8 @@ public sealed class LoanApplicationRequest
         string? ssn,
         decimal amount,
         string? state,
+        string? address,
+        string? companyName,
         out LoanApplicationRequest? request,
         out IReadOnlyDictionary<string, string> errors)
     {
@@ -67,6 +75,16 @@ public sealed class LoanApplicationRequest
             errorMap["state"] = "State is required.";
         }
 
+        if (string.IsNullOrWhiteSpace(address))
+        {
+            errorMap["address"] = "Address is required.";
+        }
+
+        if (string.IsNullOrWhiteSpace(companyName))
+        {
+            errorMap["companyName"] = "Company name is required.";
+        }
+
         if (errorMap.Count > 0)
         {
             request = null;
@@ -78,7 +96,9 @@ public sealed class LoanApplicationRequest
             fullName!.Trim(),
             ssn!.Trim(),
             amount,
-            state!.Trim().ToUpperInvariant());
+            state!.Trim().ToUpperInvariant(),
+            address!.Trim(),
+            companyName!.Trim());
         errors = new Dictionary<string, string>();
         return true;
     }

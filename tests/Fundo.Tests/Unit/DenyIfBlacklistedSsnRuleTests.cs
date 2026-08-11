@@ -9,7 +9,7 @@ public class DenyIfBlacklistedSsnRuleTests
     private static LoanApplicationRequest NewRequest(string ssn)
     {
         var ok = LoanApplicationRequest.TryCreate(
-            "Ada Lovelace", ssn, 10000m, "CA",
+            "Ada Lovelace", ssn, 10000m, "CA", "1 Lovelace Lane", "Analytical Engines",
             out var request, out _);
         Assert.True(ok);
         return request!;

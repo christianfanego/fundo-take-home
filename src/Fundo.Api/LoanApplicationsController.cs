@@ -28,6 +28,8 @@ public sealed class LoanApplicationsController : ControllerBase
             body.Ssn,
             body.Amount,
             body.State,
+            body.Address,
+            body.CompanyName,
             out var request,
             out var errors);
 
@@ -62,4 +64,6 @@ public sealed record SubmitLoanApplicationRequest(
     string? FullName,
     string? Ssn,
     decimal Amount,
-    string? State);
+    string? State,
+    string? Address,
+    string? CompanyName);

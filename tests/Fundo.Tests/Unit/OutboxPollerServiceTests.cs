@@ -85,7 +85,7 @@ public class OutboxPollerServiceTests
         var payload = new OutboxEventPayload(
             Guid.NewGuid(),
             eventType,
-            new OutboxCustomerPayload(Guid.NewGuid(), "Ada Lovelace", "111-22-3333", "CA"),
+            new OutboxCustomerPayload(Guid.NewGuid(), "Ada Lovelace", "111-22-3333", "CA", "1 Lovelace Lane", "Analytical Engines"),
             new OutboxApplicationPayload(Guid.NewGuid(), 10000m));
         var json = JsonSerializer.Serialize(payload, new JsonSerializerOptions(JsonSerializerDefaults.Web));
         var row = new OutboxMessage(Guid.NewGuid(), payload.EventId, eventType, json);

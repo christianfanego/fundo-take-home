@@ -13,6 +13,8 @@ export interface LoanApplicationPayload {
   ssn: string;
   amount: number;
   state: string;
+  address: string;
+  companyName: string;
 }
 
 export interface ApprovalResponse {

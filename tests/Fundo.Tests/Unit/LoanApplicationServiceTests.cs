@@ -24,7 +24,7 @@ public class LoanApplicationServiceTests
 
     private static LoanApplicationRequest NewRequest(string state = "CA", string ssn = "111-22-3333")
     {
-        var ok = LoanApplicationRequest.TryCreate("Ada Lovelace", ssn, 10000m, state, out var request, out _);
+        var ok = LoanApplicationRequest.TryCreate("Ada Lovelace", ssn, 10000m, state, "1 Lovelace Lane", "Analytical Engines", out var request, out _);
         Assert.True(ok);
         return request!;
     }
