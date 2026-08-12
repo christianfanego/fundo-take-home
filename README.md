@@ -7,7 +7,7 @@ customer service.
 
 ## Demo Video
 
-> **TODO**: Add the walkthrough video link here once it has been recorded.
+[Watch the walkthrough video on Google Drive](https://drive.google.com/file/d/1_gTRSOsaMZpwkpaxumtYmF_1UmQswJMJ/view?usp=sharing)
 
 ## What this is
 
