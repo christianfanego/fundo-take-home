@@ -11,9 +11,9 @@ customer service.
 
 ## What this is
 
-- **`frontend/`** — Next.js 16 (App Router) loan application form with masked
-  SSN input, result pages (`/approved`, `/denied`), and an `/api/*` proxy to
-  the backend (no CORS needed).
+- **`frontend/`** — Next.js 16 (App Router) loan application form with
+  formatted SSN input, result pages (`/approved`, `/denied`), and an `/api/*`
+  proxy to the backend (no CORS needed).
 - **`src/Fundo.Api`** — thin HTTP shell (port **5199**) exposing
   `POST /api/loan-applications`.
 - **`src/Fundo.{Domain,Application,Infrastructure}`** — rule engine, loan
@@ -75,8 +75,7 @@ Open <http://localhost:3000> and submit an application.
 | Denied — blacklist rule | Any state, SSN **777-88-9999** | `/denied` with **"SSN on blacklist"** |
 | Invalid input | Leave state empty, or type a partial SSN | Inline validation errors, nothing submitted |
 
-While typing the SSN only the **last four digits** are visible
-(`•••-••-3333`); the full value is what gets submitted.
+The SSN field accepts 9 digits and formats them as `XXX-XX-XXXX` on blur.
 
 ## How it works (30 seconds)
 

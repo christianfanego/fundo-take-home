@@ -31,12 +31,20 @@ export default async function DeniedPage(props: PageProps<"/denied">) {
             Your application could not be approved.
           </p>
         )}
-        <Link
-          href="/"
-          className="mt-6 inline-block rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
-        >
-          Submit another application
-        </Link>
+        <div className="mt-6 flex flex-col items-center gap-3">
+          <Link
+            href="/"
+            className="inline-block rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+          >
+            Submit another application
+          </Link>
+          <Link
+            href="/"
+            className="text-sm text-zinc-500 hover:text-zinc-700"
+          >
+            Close
+          </Link>
+        </div>
       </section>
     </main>
   );

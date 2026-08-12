@@ -2,7 +2,7 @@
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { formatSsn, maskSsn, sanitizeSsn, SSN_DIGIT_COUNT } from "@/lib/ssn";
+import { formatSsn, sanitizeSsn, SSN_DIGIT_COUNT } from "@/lib/ssn";
 import { US_STATES } from "@/lib/states";
 import { submitLoanApplication } from "@/lib/submit";
 
@@ -50,6 +50,10 @@ export default function ApplicationForm() {
   function handleSsnChange(event: ChangeEvent<HTMLInputElement>) {
     setSsnDigits(sanitizeSsn(event.target.value));
     setErrors((current) => ({ ...current, ssn: undefined }));
+  }
+
+  function handleSsnBlur(event: ChangeEvent<HTMLInputElement>) {
+    event.target.value = formatSsn(ssnDigits);
   }
 
   function validate(): FieldErrors {
@@ -266,13 +270,14 @@ export default function ApplicationForm() {
             inputMode="numeric"
             autoComplete="off"
             placeholder="XXX-XX-XXXX"
-            value={maskSsn(ssnDigits)}
+            value={ssnDigits}
             onChange={handleSsnChange}
+            onBlur={handleSsnBlur}
             className={errors.ssn ? inputErrorClass : inputClass}
             aria-invalid={Boolean(errors.ssn)}
           />
           <p className="mt-1 text-xs text-zinc-500">
-            Only the last four digits are visible while typing; the full SSN is submitted securely.
+            Format: XXX-XX-XXXX
           </p>
           {errors.ssn && <p className="mt-1 text-sm text-red-600">{errors.ssn}</p>}
         </div>
